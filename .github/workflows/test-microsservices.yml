@@ -1,19 +1,19 @@
-name: Test Microservices
+name: Testes Microservirces
 
 on:
   push:
     branches: [aula-01]
-  pull_request:
+  pull_request: 
     branches: [aula-01]
-
+  
 jobs:
   test-auth-service:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set Up Python
         uses: actions/setup-python@v2
         with:
           python-version: '3.12.4'
@@ -21,22 +21,47 @@ jobs:
       - name: Install dependencies
         working-directory: ./burguer-app/auth-service
         run: |
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      - name: Rodar testes
+          pip install pytest pytest-cov radon
+        
+      - name: 🧪 Run tests with coverage
         working-directory: ./burguer-app/auth-service
         run: |
-          pytest -v --cov=models --cov=services --cov=config --cov=controllers
-          radon cc ./models/auth_model.py
+          pytest --cov=models --cov=services --cov=config --cov=controllers
+          radon cc ./models/user_model.py
 
+  test-order-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.12.4'
+
+      - name: Install dependencies
+        working-directory: ./burguer-app/order-service
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov radon
+        
+      - name: 🧪 Run tests with coverage
+        working-directory: ./burguer-app/order-service
+        run: |
+          pytest --cov=models --cov=services --cov=config --cov=controllers
+          radon cc ./models/order_model.py
 
   test-product-service:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set Up Python
         uses: actions/setup-python@v2
         with:
           python-version: '3.12.4'
@@ -46,20 +71,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      - name: Rodar testes
+          pip install pytest pytest-cov radon
+        
+      - name: 🧪 Run tests with coverage
         working-directory: ./burguer-app/product-service
         run: |
-          pytest -v --cov=models --cov=services --cov=config --cov=controllers
+          pytest --cov=models --cov=services --cov=config --cov=controllers
           radon cc ./models/product_model.py
 
   test-user-service:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set Up Python
         uses: actions/setup-python@v2
         with:
           python-version: '3.12.4'
@@ -69,33 +95,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      - name: Rodar testes
+          pip install pytest pytest-cov radon
+        
+      - name: 🧪 Run tests with coverage
         working-directory: ./burguer-app/user-service
         run: |
-          pytest -v --cov=models --cov=services --cov=config --cov=controllers
+          pytest --cov=models --cov=services --cov=config --cov=controllers
           radon cc ./models/user_model.py
-
-
-  test-order-service:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.12.4'
-
-      - name: Install dependencies
-        working-directory: ./burguer-app/order-service
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Rodar testes
-        working-directory: ./burguer-app/order-service
-        run: |
-          pytest -v --cov=models --cov=services --cov=config --cov=controllers
-          radon cc ./models/order_model.py
